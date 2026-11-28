@@ -1,0 +1,197 @@
+/* Custom Cursor Styles - Brutalist Light Theme */
+
+/* Only hide default cursor on fine-pointer (mouse/trackpad) desktop devices */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"] {
+    cursor: none !important;
+  }
+
+  /* Keep text selection cursor on text inputs */
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    cursor: text !important;
+  }
+}
+
+/* Base cursor wrapper */
+.custom-cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none !important;
+  z-index: 99999;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Hide cursor on touch/mobile devices or when outside viewport */
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor-container {
+    display: none !important;
+  }
+}
+
+/* Inner dot (primary precision focal point) */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  margin-left: -4px;
+  background-color: #111111; /* ink */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100000;
+  transition: opacity 0.25s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  will-change: transform, opacity;
+}
+
+/* Outer follower ring (smooth trailing lerp) */
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  margin-left: -18px;
+  border: 2px solid #111111;
+  background-color: transparent;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              margin 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease,
+              opacity 0.25s ease,
+              transform 0.15s ease-out;
+  will-change: transform, width, height, margin;
+}
+
+/* Label text inside expanded cursor (for project cards / view actions) */
+.custom-cursor-label {
+  font-family: var(--font-space-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #111111; /* ink */
+  text-transform: uppercase;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* --- STATES --- */
+
+/* Hidden when offscreen or disabled */
+.custom-cursor-container.is-hidden .custom-cursor-dot,
+.custom-cursor-container.is-hidden .custom-cursor-ring {
+  opacity: 0 !important;
+  transform: scale(0.2) !important;
+}
+
+/* State: Hovering general interactive element / link */
+.custom-cursor-container.is-link .custom-cursor-dot {
+  opacity: 1;
+  transform: scale(0.6);
+}
+
+.custom-cursor-container.is-link .custom-cursor-ring {
+  width: 50px;
+  height: 50px;
+  margin-top: -25px;
+  margin-left: -25px;
+  background-color: #ccff00; /* lime */
+  border-color: #111111;
+}
+
+/* State: Hovering button / CTA */
+.custom-cursor-container.is-button .custom-cursor-dot {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.custom-cursor-container.is-button .custom-cursor-ring {
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  margin-left: -27px;
+  background-color: #ccff00;
+  border-color: #111111;
+  box-shadow: 4px 4px 0px 0px #111111; /* Brutalist shadow */
+}
+
+/* State: Hovering project card / view mode */
+.custom-cursor-container.is-view .custom-cursor-dot {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.custom-cursor-container.is-view .custom-cursor-ring {
+  width: 72px;
+  height: 72px;
+  margin-top: -36px;
+  margin-left: -36px;
+  background-color: #ccff00;
+  border-color: #111111;
+  box-shadow: 4px 4px 0px 0px #111111;
+}
+
+.custom-cursor-container.is-view .custom-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* State: Hovering text inputs */
+.custom-cursor-container.is-text .custom-cursor-dot {
+  opacity: 1;
+  height: 18px;
+  width: 2px;
+  border-radius: 1px;
+  margin-left: -1px;
+  margin-top: -9px;
+  background-color: #111111;
+}
+
+.custom-cursor-container.is-text .custom-cursor-ring {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* State: Mouse Down / Click feedback */
+.custom-cursor-container.is-active .custom-cursor-ring {
+  transform: scale(0.85);
+  background-color: #ff6b6b; /* coral */
+}
+
+.custom-cursor-container.is-active .custom-cursor-dot {
+  transform: scale(1.3);
+}
+
+/* Reduced Motion Mode Support */
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    transition: none !important;
+  }
+}
